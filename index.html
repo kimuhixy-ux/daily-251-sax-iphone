@@ -183,7 +183,8 @@ const CATEGORIES = [
   { id:"billies_bounce", label:"Billie's Bounce" },
   { id:"donna_lee", label:"Donna Lee" },
   { id:"bags_groove", label:"Bags' Groove" },
-  { id:"blue_train", label:"Blue Train" }
+  { id:"blue_train", label:"Blue Train" },
+  { id:"more", label:"More" }
 ];
 const CHORD_COLORS = { I:"#0f6b5f", V:"#b45137", ii:"#3f6376", dim:"#6e4560", subV:"#8a5814", vi:"#5f5c28", IV:"#3a7d5c", VI:"#9c5a2e", iv:"#2d5f7a", bVI:"#7a3f6b" };
 
@@ -4251,6 +4252,7 @@ const AI_CATEGORY_DIRS = {
   donna_lee: "donna_lee_scores",
   bags_groove: "bags_groove_scores",
   blue_train: "blue_train_scores",
+  more: "more_scores",
   inaya: "inaya_scores",
   ai_seminar: "ai_seminar_scores",
   autumn_leaves_cannonball: "autumn_leaves_cannonball_scores"
@@ -4604,6 +4606,7 @@ async function render(){
       : category === "donna_lee" ? transposeApproachEnclosurePhrase
       : category === "bags_groove" ? transposeApproachEnclosurePhrase
       : category === "blue_train" ? transposeApproachEnclosurePhrase
+      : category === "more" ? transposeApproachEnclosurePhrase
       : category === "inaya" ? transposeApproachEnclosurePhrase
       : category === "ai_seminar" ? transposeApproachEnclosurePhrase
       : category === "autumn_leaves_cannonball" ? transposeApproachEnclosurePhrase
@@ -4624,7 +4627,7 @@ async function render(){
       // coltrane1001/dominant7thのキー表記(iReal Pro側)を誤って
       // マイナー表記にしてしまっていた。実際にマイナー進行のカテゴリだけを
       // 列挙する形に直す。
-      mode: (category === "jamey_minor251" || category === "licks_minor251" || category === "dorian" || category === "minor1625" || category === "minor2516" || category === "minor251" || category === "ai_minor251" || category === "ai_minor2516" || category === "ai_minor1625" || category === "ai_dorian" || category === "hardbop1001" || category === "ai_hardbop") ? "Minor" : "Major",
+      mode: (category === "jamey_minor251" || category === "licks_minor251" || category === "dorian" || category === "minor1625" || category === "minor2516" || category === "minor251" || category === "ai_minor251" || category === "ai_minor2516" || category === "ai_minor1625" || category === "ai_dorian" || category === "hardbop1001" || category === "ai_hardbop" || category === "more") ? "Minor" : "Major",
       key,
       chordPlan
     };
