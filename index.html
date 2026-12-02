@@ -3513,6 +3513,22 @@ function ledgerSteps(step){
   else if (step < 0) for (let s = -2; s >= step; s -= 2) out.push(s);
   return out;
 }
+// 付点の数(0〜2)。付点は元の長さの1.5倍、複付点は1.75倍。
+// 音符と休符の両方で同じ判定を使うため関数にまとめた。
+function dotCount(duration){
+  const BASES = [4, 2, 1, 0.5, 0.25, 0.125];
+  const near = (a, b) => Math.abs(a - b) < 1e-6;
+  if (BASES.some(b => near(duration, b * 1.75))) return 2;
+  if (BASES.some(b => near(duration, b * 1.5))) return 1;
+  return 0;
+}
+function dotsSvg(x, y, count, opacity = 1){
+  let s = '';
+  for (let i = 0; i < count; i++){
+    s += `<circle cx="${x + i * 5}" cy="${y}" r="1.6" fill="${INK}" opacity="${opacity}"/>`;
+  }
+  return s;
+}
 function diatonicStep(letter, octave){
   const ord = octave * 7 + LETTER_ORD[letter];
   const ordE4 = 4 * 7 + LETTER_ORD['E'];
@@ -3705,6 +3721,8 @@ function renderScore(notes, chordPlan, phrase){
         // (distinct from a whole rest, which hangs below the line above)
         svg += `<rect x="${cx - 5}" y="${restY - 4}" width="10" height="4" fill="${INK}"/>`;
       }
+      // 付点休符にも付点。中央の線と重ならないよう半間上の間に置く。
+      svg += dotsSvg(cx + 8, restY - HALF_GAP, dotCount(n.duration));
     });
 
     // Notehead / ledger / accidental / tie-sustain / degree-label pass, plus
@@ -3749,12 +3767,9 @@ function renderScore(notes, chordPlan, phrase){
       } else {
         svg += `<ellipse cx="${cx}" cy="${y}" rx="${NOTE_RX}" ry="${NOTE_RY}" fill="${INK}" opacity="${opacity}" transform="rotate(-20 ${cx} ${y})"/>`;
       }
-      // 付点(元の長さの1.5倍: 付点二分=3・付点四分=1.5・付点八分=0.75・付点十六分=0.375)。
       // 符頭が線上(偶数step)にあると点が線に埋もれるので、半間上の間に置く。
-      if ([3, 1.5, 0.75, 0.375].some(d => Math.abs(n.duration - d) < 1e-6)){
-        const dotY = step % 2 === 0 ? y - HALF_GAP : y;
-        svg += `<circle cx="${cx + NOTE_RX + 4}" cy="${dotY}" r="1.6" fill="${INK}" opacity="${opacity}"/>`;
-      }
+      const dotY = step % 2 === 0 ? y - HALF_GAP : y;
+      svg += dotsSvg(cx + NOTE_RX + 4, dotY, dotCount(n.duration), opacity);
 
       const chordEvent = activeChordForNote(n, chordPlan);
       if (chordEvent){
