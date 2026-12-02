@@ -4,9 +4,6 @@
  "key": "C",
  "bars": [
   [
-   "G7"
-  ],
-  [
    "Cm7"
   ],
   [
@@ -31,26 +28,18 @@
    "G7"
   ]
  ],
- "chordsDisplay": "G7 | Cm7 | G7 | Cm7 | G7 | Cm7 | Fm7 | Cm7 | G7",
+ "chordsDisplay": "Cm7 | G7 | Cm7 | G7 | Cm7 | Fm7 | Cm7 | G7",
  "notes": [
   {
    "barIndex": 0,
    "beatInBar": 0.0,
-   "duration": 4.0,
-   "letter": "D",
-   "octave": 4,
-   "accidental": 0
-  },
-  {
-   "barIndex": 1,
-   "beatInBar": 0.0,
    "duration": 3.0,
    "letter": "E",
    "octave": 4,
    "accidental": -1
   },
   {
-   "barIndex": 1,
+   "barIndex": 0,
    "beatInBar": 3.0,
    "duration": 0.5,
    "letter": "D",
@@ -58,7 +47,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 1,
+   "barIndex": 0,
    "beatInBar": 3.5,
    "duration": 0.5,
    "letter": "E",
@@ -66,7 +55,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 2,
+   "barIndex": 1,
    "beatInBar": 0.0,
    "duration": 1.0,
    "letter": "F",
@@ -74,7 +63,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 2,
+   "barIndex": 1,
    "beatInBar": 1.0,
    "duration": 1.0,
    "letter": "E",
@@ -82,7 +71,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 2,
+   "barIndex": 1,
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "E",
@@ -90,7 +79,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 2,
+   "barIndex": 1,
    "beatInBar": 3.0,
    "duration": 1.0,
    "letter": "D",
@@ -98,7 +87,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 3,
+   "barIndex": 2,
    "beatInBar": 0.0,
    "duration": 3.0,
    "letter": "E",
@@ -106,7 +95,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 3,
+   "barIndex": 2,
    "beatInBar": 3.0,
    "duration": 0.5,
    "letter": "D",
@@ -114,7 +103,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 3,
+   "barIndex": 2,
    "beatInBar": 3.5,
    "duration": 0.5,
    "letter": "E",
@@ -122,7 +111,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 4,
+   "barIndex": 3,
    "beatInBar": 0.0,
    "duration": 1.0,
    "letter": "F",
@@ -130,7 +119,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 4,
+   "barIndex": 3,
    "beatInBar": 1.0,
    "duration": 1.0,
    "letter": "E",
@@ -138,7 +127,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 4,
+   "barIndex": 3,
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "E",
@@ -146,7 +135,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 4,
+   "barIndex": 3,
    "beatInBar": 3.0,
    "duration": 1.0,
    "letter": "D",
@@ -154,7 +143,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 5,
+   "barIndex": 4,
    "beatInBar": 0.0,
    "duration": 3.0,
    "letter": "E",
@@ -162,7 +151,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 5,
+   "barIndex": 4,
    "beatInBar": 3.0,
    "duration": 0.5,
    "letter": "D",
@@ -170,7 +159,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 5,
+   "barIndex": 4,
    "beatInBar": 3.5,
    "duration": 0.5,
    "letter": "E",
@@ -178,7 +167,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 6,
+   "barIndex": 5,
    "beatInBar": 0.0,
    "duration": 1.0,
    "letter": "C",
@@ -186,7 +175,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 6,
+   "barIndex": 5,
    "beatInBar": 1.0,
    "duration": 1.0,
    "letter": "G",
@@ -194,7 +183,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 6,
+   "barIndex": 5,
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "F",
@@ -202,7 +191,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 6,
+   "barIndex": 5,
    "beatInBar": 3.0,
    "duration": 1.0,
    "letter": "E",
@@ -210,7 +199,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 7,
+   "barIndex": 6,
    "beatInBar": 0.0,
    "duration": 1.0,
    "letter": "F",
@@ -218,7 +207,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 7,
+   "barIndex": 6,
    "beatInBar": 1.0,
    "duration": 1.0,
    "letter": "E",
@@ -226,7 +215,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 7,
+   "barIndex": 6,
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "E",
@@ -234,7 +223,7 @@
    "accidental": -1
   },
   {
-   "barIndex": 7,
+   "barIndex": 6,
    "beatInBar": 3.0,
    "duration": 1.0,
    "letter": "D",
@@ -242,7 +231,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 8,
+   "barIndex": 7,
    "beatInBar": 0.0,
    "duration": 1.0,
    "letter": "D",
@@ -250,7 +239,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 8,
+   "barIndex": 7,
    "beatInBar": 1.0,
    "duration": 1.0,
    "letter": "C",
@@ -258,7 +247,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 8,
+   "barIndex": 7,
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "C",
@@ -266,7 +255,7 @@
    "accidental": 0
   },
   {
-   "barIndex": 8,
+   "barIndex": 7,
    "beatInBar": 3.0,
    "duration": 1.0,
    "letter": "B",
