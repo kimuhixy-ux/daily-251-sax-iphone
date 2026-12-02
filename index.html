@@ -3749,6 +3749,12 @@ function renderScore(notes, chordPlan, phrase){
       } else {
         svg += `<ellipse cx="${cx}" cy="${y}" rx="${NOTE_RX}" ry="${NOTE_RY}" fill="${INK}" opacity="${opacity}" transform="rotate(-20 ${cx} ${y})"/>`;
       }
+      // 付点(元の長さの1.5倍: 付点二分=3・付点四分=1.5・付点八分=0.75・付点十六分=0.375)。
+      // 符頭が線上(偶数step)にあると点が線に埋もれるので、半間上の間に置く。
+      if ([3, 1.5, 0.75, 0.375].some(d => Math.abs(n.duration - d) < 1e-6)){
+        const dotY = step % 2 === 0 ? y - HALF_GAP : y;
+        svg += `<circle cx="${cx + NOTE_RX + 4}" cy="${dotY}" r="1.6" fill="${INK}" opacity="${opacity}"/>`;
+      }
 
       const chordEvent = activeChordForNote(n, chordPlan);
       if (chordEvent){

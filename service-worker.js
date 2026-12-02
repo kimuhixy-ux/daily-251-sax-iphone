@@ -1,4 +1,4 @@
-const CACHE_NAME = "daily-251-sax-v155";
+const CACHE_NAME = "daily-251-sax-v156";
 const ASSETS = [
   "./",
   "./index.html",
