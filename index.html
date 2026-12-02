@@ -3723,10 +3723,6 @@ function renderScore(notes, chordPlan, phrase){
         const ly = yForStep(s, staffTopY);
         svg += `<line x1="${cx - 8}" x2="${cx + 8}" y1="${ly}" y2="${ly}" stroke="${INK}" stroke-width="1"/>`;
       });
-      if (n.duration > 1 + 1e-6){
-        const holdEndX = beatX(localBeat + n.duration) - 6;
-        svg += `<line x1="${cx + 7}" x2="${holdEndX}" y1="${y}" y2="${y}" stroke="${INK}" stroke-width="2"/>`;
-      }
       const opacity = n.tied ? 0.35 : 1;
       if (n.accidental || n.natural){
         // 音符の間隔によってサイズ・距離を変えると楽譜ごとに見た目が
