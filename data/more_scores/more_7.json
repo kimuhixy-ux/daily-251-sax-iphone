@@ -35,7 +35,7 @@
    "beatInBar": 0.0,
    "duration": 1.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -43,7 +43,7 @@
    "beatInBar": 1.5,
    "duration": 0.5,
    "letter": "C",
-   "octave": 6,
+   "octave": 5,
    "accidental": 0
   },
   {
@@ -51,7 +51,7 @@
    "beatInBar": 2.0,
    "duration": 2.0,
    "letter": "C",
-   "octave": 6,
+   "octave": 5,
    "accidental": 0,
    "tied": true
   },
@@ -60,7 +60,7 @@
    "beatInBar": 0.0,
    "duration": 1.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -68,7 +68,7 @@
    "beatInBar": 1.5,
    "duration": 0.5,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -76,7 +76,7 @@
    "beatInBar": 2.0,
    "duration": 2.0,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0,
    "tied": true
   },
@@ -85,7 +85,7 @@
    "beatInBar": 0.0,
    "duration": 1.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -93,7 +93,7 @@
    "beatInBar": 1.5,
    "duration": 0.5,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -101,7 +101,7 @@
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1,
    "tied": true
   },
@@ -110,7 +110,7 @@
    "beatInBar": 3.0,
    "duration": 0.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -118,7 +118,7 @@
    "beatInBar": 3.5,
    "duration": 0.5,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -126,7 +126,7 @@
    "beatInBar": 0.0,
    "duration": 3.0,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0,
    "tied": true
   },
@@ -141,7 +141,7 @@
    "beatInBar": 0.0,
    "duration": 0.5,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -149,7 +149,7 @@
    "beatInBar": 0.5,
    "duration": 0.5,
    "letter": "E",
-   "octave": 6,
+   "octave": 5,
    "accidental": -1
   },
   {
@@ -157,7 +157,7 @@
    "beatInBar": 1.0,
    "duration": 0.5,
    "letter": "C",
-   "octave": 6,
+   "octave": 5,
    "accidental": 0
   },
   {
@@ -165,7 +165,7 @@
    "beatInBar": 1.5,
    "duration": 0.5,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -173,7 +173,7 @@
    "beatInBar": 2.0,
    "duration": 0.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -181,7 +181,7 @@
    "beatInBar": 2.5,
    "duration": 0.5,
    "letter": "F",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -195,7 +195,7 @@
    "beatInBar": 3.5,
    "duration": 0.5,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -203,7 +203,7 @@
    "beatInBar": 0.0,
    "duration": 0.5,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1,
    "tied": true
   },
@@ -212,7 +212,7 @@
    "beatInBar": 0.5,
    "duration": 0.5,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -220,7 +220,7 @@
    "beatInBar": 1.0,
    "duration": 0.5,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -228,7 +228,7 @@
    "beatInBar": 1.5,
    "duration": 0.5,
    "letter": "B",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -236,7 +236,7 @@
    "beatInBar": 2.0,
    "duration": 1.0,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -244,7 +244,7 @@
    "beatInBar": 3.0,
    "duration": 0.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -252,7 +252,7 @@
    "beatInBar": 3.5,
    "duration": 0.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -260,7 +260,7 @@
    "beatInBar": 0.0,
    "duration": 2.0,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0,
    "tied": true
   },
@@ -275,7 +275,7 @@
    "beatInBar": 0.0,
    "duration": 0.5,
    "letter": "A",
-   "octave": 5,
+   "octave": 4,
    "accidental": -1
   },
   {
@@ -283,7 +283,7 @@
    "beatInBar": 0.5,
    "duration": 0.5,
    "letter": "C",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -291,7 +291,7 @@
    "beatInBar": 1.0,
    "duration": 0.5,
    "letter": "G",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -299,7 +299,7 @@
    "beatInBar": 1.5,
    "duration": 0.5,
    "letter": "C",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -307,7 +307,7 @@
    "beatInBar": 2.0,
    "duration": 0.5,
    "letter": "F",
-   "octave": 5,
+   "octave": 4,
    "accidental": 0
   },
   {
@@ -315,7 +315,7 @@
    "beatInBar": 2.5,
    "duration": 0.5,
    "letter": "B",
-   "octave": 4,
+   "octave": 3,
    "accidental": 0
   },
   {
