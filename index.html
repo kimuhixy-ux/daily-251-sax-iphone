@@ -23,6 +23,9 @@
     button { background:var(--accent); color:white; border-color:var(--accent); font-weight:700; }
     button.secondary { background:#fffdf8; color:var(--accent); }
     button:disabled { opacity:.4; }
+    /* 再生中は自動スクロールで元の停止ボタンが画面外に出るため、画面下に固定の停止ボタンを出す */
+    .floating-stop { position:fixed; left:calc(16px + env(safe-area-inset-left)); right:calc(16px + env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); width:auto; min-height:44px; z-index:10; box-shadow:0 4px 12px rgba(0,0,0,.25); }
+    .floating-stop[hidden] { display:none; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px; box-shadow:0 10px 28px rgba(61,45,27,.10); }
     .date { color:var(--muted); font-size:13px; margin:0 0 10px; }
     .name { font-size:22px; font-weight:800; margin:0 0 16px; color:var(--accent-2); }
@@ -87,6 +90,7 @@
   <div class="actions" style="grid-template-columns:1fr;">
     <button class="secondary" id="metronomeBtn">▶ メトロノームで再生</button>
   </div>
+  <button class="floating-stop" id="floatingStopBtn" hidden>■ 停止</button>
   <div class="actions">
     <button class="secondary" id="todayBtn">今日のキーに戻す</button>
   </div>
@@ -5048,6 +5052,7 @@ function stopMetronome(){
   }
   metronomePlaying = false;
   document.getElementById("metronomeBtn").textContent = "▶ メトロノームで再生";
+  document.getElementById("floatingStopBtn").hidden = true;
 }
 
 // クリック音: 音程のあるスクエア波だけだとピアノの倍音に埋もれて聞こえにくいため、
@@ -5167,6 +5172,7 @@ function playMetronome(){
 
   metronomePlaying = true;
   document.getElementById("metronomeBtn").textContent = "■ 停止";
+  document.getElementById("floatingStopBtn").hidden = false;
   followScore(ctx, startAt, secPerBeat, totalBeats);
   // 音の減衰(余韻)が終わる時刻まで待ってから止める。固定バッファだと
   // ロングトーンの余韻が残っているうちに止まってしまうことがあったため。
@@ -5197,6 +5203,8 @@ function followScore(ctx, startAt, secPerBeat, totalBeats){
   };
   requestAnimationFrame(tick);
 }
+
+document.getElementById("floatingStopBtn").addEventListener("click", stopMetronome);
 
 document.getElementById("metronomeBtn").addEventListener("click", () => {
   if (metronomePlaying) stopMetronome();
