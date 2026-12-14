@@ -188,7 +188,8 @@ const CATEGORIES = [
   { id:"donna_lee", label:"Donna Lee" },
   { id:"bags_groove", label:"Bags' Groove" },
   { id:"blue_train", label:"Blue Train" },
-  { id:"more", label:"More" }
+  { id:"more", label:"More" },
+  { id:"muse", label:"Muse" }
 ];
 const CHORD_COLORS = { I:"#0f6b5f", V:"#b45137", ii:"#3f6376", dim:"#6e4560", subV:"#8a5814", vi:"#5f5c28", IV:"#3a7d5c", VI:"#9c5a2e", iv:"#2d5f7a", bVI:"#7a3f6b" };
 
@@ -4287,7 +4288,8 @@ const AI_CATEGORY_DIRS = {
   more: "more_scores",
   inaya: "inaya_scores",
   ai_seminar: "ai_seminar_scores",
-  autumn_leaves_cannonball: "autumn_leaves_cannonball_scores"
+  autumn_leaves_cannonball: "autumn_leaves_cannonball_scores",
+  muse: "muse_scores"
 };
 const AI_PHRASES = {};
 const aiLoadPromises = {};
@@ -4642,6 +4644,7 @@ async function render(){
       : category === "inaya" ? transposeApproachEnclosurePhrase
       : category === "ai_seminar" ? transposeApproachEnclosurePhrase
       : category === "autumn_leaves_cannonball" ? transposeApproachEnclosurePhrase
+      : category === "muse" ? transposeApproachEnclosurePhrase
       : transposeJameyMinor251Phrase;
     const transposed = transposeFn(phrase, key);
     const chordPlan = chordPlanFromBars(transposed.bars);
