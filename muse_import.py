@@ -29,8 +29,8 @@ def parse_pitch(token):
 
 
 def find_written_key(text):
-    # 「アルト記譜ではAメジャー」の形。ここが読めないと移調できないので止める
-    m = re.search(r"記譜では([A-G][♯#♭b]?)(メジャー|マイナー)", text)
+    # 「アルト記譜ではAメジャー」「アルト記譜のキー: Dメジャー」のどちらも来る。ここが読めないと移調できないので止める
+    m = re.search(r"記譜(?:では|のキー\s*[:：]?)\s*([A-G][♯#♭b]?)(メジャー|マイナー)", text)
     if not m:
         raise ValueError("「記譜では○メジャー/マイナー」が見つかりません")
     return parse_pitch(m.group(1)), m.group(2) == "マイナー", m.group(0)
@@ -44,10 +44,33 @@ def find_chords(text, key_phrase):
 
 
 def find_phrase_line(text):
+    # 行頭が音名の日も「|」の日もあるので、「|」があり音名が並ぶ行を探す
     for line in text.splitlines():
-        if "|" in line and re.match(r"\s*[A-G]", line):
+        if "|" in line and re.match(r"\s*[|A-G]", line) and len(re.findall(r"[A-G]", line)) >= 3:
             return line
     raise ValueError("音名の行(| で区切られた行)が見つかりません")
+
+
+# 「（E – D♯ – C♯ は3連符）」の3連符の組と、「D（4分）」のような長さつきの音
+SEGMENT_TOKEN = re.compile(
+    r"[（(]([^（）()]*?)\s*は?\s*3連符?[）)]"
+    r"|([A-G][♯#♭b]?)\s*(?:[（(]\s*(付点)?\s*(全|\d+)分?(?:音符)?\s*[）)])?")
+
+
+def parse_segment(seg):
+    # 長さの書いていない音は None。8分音符として扱い、最後の音だけは長めに伸ばす
+    items = []
+    for m in SEGMENT_TOKEN.finditer(seg):
+        if m.group(1) is not None:
+            items += [(*parse_pitch(p), 1 / 3) for p in re.findall(r"[A-G][♯#♭b]?", m.group(1))]
+            continue
+        duration = None
+        if m.group(4):
+            duration = 4.0 if m.group(4) == "全" else 4 / int(m.group(4))
+            if m.group(3):
+                duration *= 1.5
+        items.append((*parse_pitch(m.group(2)), duration))
+    return items
 
 
 def transpose_pitch(letter, acc, octave, letter_shift, semi_shift):
@@ -70,11 +93,11 @@ def nearest_octave(letter, acc, prev_midi):
 def build_notes(segments, letter_shift, semi_shift):
     notes, beat, prev = [], 0.0, None
     flat = [p for seg in segments for p in seg]
-    for i, (letter, acc) in enumerate(flat):
+    for i, (letter, acc, given) in enumerate(flat):
         octave = START_OCTAVE if prev is None else nearest_octave(letter, acc, prev)
         prev = 12 * (octave + 1) + NATURAL[LETTERS.index(letter)] + acc
         is_last = i == len(flat) - 1
-        if is_last:
+        if is_last and given is None:
             # 「最後は長めに」なので小節の残りいっぱい。残りが2拍未満なら次の小節で全音符
             left = 4 - beat % 4
             if left < 2:
@@ -82,11 +105,13 @@ def build_notes(segments, letter_shift, semi_shift):
                 left = 4.0
             duration = left
         else:
-            duration = 0.5
+            duration = 0.5 if given is None else given
         nl, na, no = transpose_pitch(letter, acc, octave, letter_shift, semi_shift)
         notes.append({"barIndex": int(beat // 4), "beatInBar": beat % 4,
                       "duration": duration, "letter": nl, "octave": no, "accidental": na})
-        beat += duration
+        # 3連符(1/3拍)を足すと 3.999… のように誤差が残り小節の判定がずれるので、
+        # 3連符と8分・16分のどれも表せる1/12拍の目盛りに合わせる
+        beat = round((beat + duration) * 12) / 12
     return notes
 
 
@@ -119,8 +144,7 @@ def main():
     if semi_shift > 6:
         semi_shift -= 12
         letter_shift -= 7
-    segments = [[parse_pitch(t) for t in re.split(r"\s*[–\-]\s*", seg.strip()) if t.strip()]
-                for seg in find_phrase_line(text).split("|")]
+    segments = [s for s in (parse_segment(seg) for seg in find_phrase_line(text).split("|")) if s]
     chords = find_chords(text, key_phrase)
     if len(chords) != len(segments):
         print(f"注意: コード{len(chords)}個と区切り{len(segments)}個の数が合いません", file=sys.stderr)
