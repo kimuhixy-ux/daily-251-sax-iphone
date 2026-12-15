@@ -38,7 +38,7 @@
     .recent-theory-actions { display:grid; gap:8px; }
     .recent-theory-actions button, .recent-theory-actions a { min-height:44px; }
     .recent-theory-actions a { display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:700; text-decoration:none; }
-    .tip { font-size:17px; line-height:1.6; background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .tip { font-size:17px; line-height:1.6; background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:14px; white-space:pre-line; }
     .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
     .ireal-actions { display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px; }
     .status { min-height:18px; color:var(--muted); font-size:13px; margin:8px 0 0; }
@@ -4653,7 +4653,8 @@ async function render(){
     currentNotes = notes;
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} / Key: ${key}`;
     document.getElementById("phraseName").textContent = phrase.title;
-    document.getElementById("tip").textContent = transposed.chordsDisplay;
+    // Museのように曲ごとのメモ(tip)を持つデータは、コード進行の下に続けて出す
+    document.getElementById("tip").textContent = phrase.tip ? `${transposed.chordsDisplay}\n${phrase.tip}` : transposed.chordsDisplay;
     currentPractice = {
       title: `${phrase.title} ${key}`,
       // dorianは単一のマイナー7thコードを弾く練習、dominant7thは

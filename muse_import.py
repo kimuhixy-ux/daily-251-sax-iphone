@@ -43,6 +43,13 @@ def find_chords(text, key_phrase):
     return re.split(r"\s*[–\-]\s*", m.group(1).strip()) if m else []
 
 
+def find_memo(text):
+    # 「なぜ効くか:」「5分練習:」の段落を演奏のメモとして画面に出す。無い日は空で取りこみは続ける
+    lines = [line.strip() for line in text.splitlines()
+             if re.match(r"\s*(なぜ効くか|5分練習)\s*[:：]", line)]
+    return "\n".join(lines)
+
+
 def find_phrase_line(text):
     # 行頭が音名の日も「|」の日もあるので、「|」があり音名が並ぶ行を探す
     for line in text.splitlines():
@@ -154,6 +161,9 @@ def main():
     title = f"Muse {date} {subtitle}".strip()
     tune = {"id": file_id, "title": title, "key": "C", "bars": bars,
             "chordsDisplay": " | ".join(" ".join(b) for b in bars), "notes": notes}
+    memo = find_memo(text)
+    if memo:
+        tune["tip"] = memo
     DIR.mkdir(parents=True, exist_ok=True)
     (DIR / f"{file_id}.json").write_text(json.dumps(tune, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     manifest_path = DIR / "manifest.json"
