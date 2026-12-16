@@ -81,6 +81,7 @@
     <button id="irealBtn">iReal Proで開く</button>
     <button class="secondary" id="copyBtn">iReal Pro用リンクをコピー</button>
     <p class="status" id="irealStatus"></p>
+    <p class="status" id="ipadSplitHint" hidden>iPadで2画面にするには: 先に画面上の「…」→「Split View」で隣にiReal Proを開いてから、上のボタンを押してください。多くの場合は2画面のまま隣に曲が開きます(全画面に切り替わったら、もう一度「…」から並べ直してください)。</p>
   </div>
 
   <div class="controls">
@@ -4999,6 +5000,9 @@ if ([...modeSelect.options].some(o => o.value === linkParams.get("mode"))) modeS
 if (location.search) history.replaceState(null, "", location.pathname);
 updateTheoryLink();
 renderRecentTheory();
+// iPadのSafariは既定でMacを名乗るので、タッチできる「Mac」もiPadとみなす
+const isIpad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.getElementById("ipadSplitHint").hidden = !isIpad;
 keySelect.value = writtenKeyOf(todayKey());
 currentIndex = seedIndex(categorySelect.value, modeSelect.value, keySelect.value);
 render();
