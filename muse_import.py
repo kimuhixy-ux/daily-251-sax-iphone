@@ -178,7 +178,7 @@ def main():
     text = Path(sys.argv[1]).read_text(encoding="utf-8")
     date = sys.argv[2]
     subtitle = sys.argv[3] if len(sys.argv) > 3 else ""
-    (key_letter, key_acc), _is_minor, key_phrase = find_written_key(text)
+    (key_letter, key_acc), is_minor, key_phrase = find_written_key(text)
     # 記譜キー→Cへ。下に移すか上に移すかは、音域が大きく動かない近い方を選ぶ
     letter_shift = (0 - LETTERS.index(key_letter)) % 7
     semi_shift = (0 - (NATURAL[LETTERS.index(key_letter)] + key_acc)) % 12
@@ -195,6 +195,9 @@ def main():
     title = f"Muse {date} {subtitle}".strip()
     tune = {"id": file_id, "title": title, "key": "C", "bars": bars,
             "chordsDisplay": " | ".join(" ".join(b) for b in bars), "notes": notes}
+    # iReal Proへ書き出すときにマイナーのキー(C-など)で開くための印
+    if is_minor:
+        tune["mode"] = "Minor"
     memo = find_memo(text)
     if memo:
         tune["tip"] = memo

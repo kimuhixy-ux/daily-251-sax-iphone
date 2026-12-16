@@ -4664,7 +4664,8 @@ async function render(){
       // coltrane1001/dominant7thのキー表記(iReal Pro側)を誤って
       // マイナー表記にしてしまっていた。実際にマイナー進行のカテゴリだけを
       // 列挙する形に直す。
-      mode: (category === "jamey_minor251" || category === "licks_minor251" || category === "dorian" || category === "minor1625" || category === "minor2516" || category === "minor251" || category === "ai_minor251" || category === "ai_minor2516" || category === "ai_minor1625" || category === "ai_dorian" || category === "hardbop1001" || category === "ai_hardbop" || category === "more") ? "Minor" : "Major",
+      // Museはお題ごとにメジャー/マイナーが変わるので、データの印を優先する
+      mode: phrase.mode === "Minor" || (category === "jamey_minor251" || category === "licks_minor251" || category === "dorian" || category === "minor1625" || category === "minor2516" || category === "minor251" || category === "ai_minor251" || category === "ai_minor2516" || category === "ai_minor1625" || category === "ai_dorian" || category === "hardbop1001" || category === "ai_hardbop" || category === "more") ? "Minor" : "Major",
       key,
       chordPlan
     };
