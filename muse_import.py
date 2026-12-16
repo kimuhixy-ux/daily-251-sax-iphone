@@ -29,33 +29,67 @@ def parse_pitch(token):
 
 
 def find_written_key(text):
-    # 「アルト記譜ではAメジャー」「アルト記譜のキー: Dメジャー」のどちらも来る。ここが読めないと移調できないので止める
-    m = re.search(r"記譜(?:では|のキー\s*[:：]?)\s*([A-G][♯#♭b]?)(メジャー|マイナー)", text)
+    # 「アルト記譜ではAメジャー」「アルト記譜のキー: Dメジャー」「アルト記譜：Cメジャー」のどれも来る。
+    # ここが読めないと移調できないので止める
+    m = re.search(r"記譜(?:では|のキー)?\s*[:：]?\s*([A-G][♯#♭b]?)(メジャー|マイナー)", text)
     if not m:
         raise ValueError("「記譜では○メジャー/マイナー」が見つかりません")
     return parse_pitch(m.group(1)), m.group(2) == "マイナー", m.group(0)
 
 
 def find_chords(text, key_phrase):
-    # 記譜キーの直後の(Bm7–E7–Amaj7)がフレーズと同じ記譜のコード
-    after = text[text.index(key_phrase):]
-    m = re.search(r"[（(]([^）)]+)[）)]", after)
-    return re.split(r"\s*[–\-]\s*", m.group(1).strip()) if m else []
+    # 記譜キーと同じ行の後ろにあるコードが、フレーズと同じ記譜のコード。
+    # 括弧つき「（Bm7–E7–Amaj7）」の日と、括弧なし「　Dm7 – G7 – Cmaj7」の日がある
+    rest = text[text.index(key_phrase) + len(key_phrase):].split("\n", 1)[0]
+    m = re.search(r"[（(]([^）)]+)[）)]", rest)
+    tokens = re.split(r"\s*[–\-]\s*", (m.group(1) if m else rest).strip())
+    return [t.strip() for t in tokens if re.match(r"\s*[A-G]", t)]
 
 
 def find_memo(text):
-    # 「なぜ効くか:」「5分練習:」の段落を演奏のメモとして画面に出す。無い日は空で取りこみは続ける
-    lines = [line.strip() for line in text.splitlines()
-             if re.match(r"\s*(なぜ効くか|5分練習)\s*[:：]", line)]
-    return "\n".join(lines)
+    # 「なぜ効くか:」「5分練習:」の段落を演奏のメモとして画面に出す。無い日は空で取りこみは続ける。
+    # 見出しと同じ行に本文がある日と、見出しだけの行の次から本文が続く日がある
+    lines = text.splitlines()
+    memos = []
+    for i, line in enumerate(lines):
+        m = re.match(r"\s*(なぜ効くか|5分練習)\s*[:：]?\s*(.*)$", line)
+        if not m:
+            continue
+        body = m.group(2).strip()
+        if not body:
+            following = []
+            for nxt in lines[i + 1:]:
+                if not nxt.strip():
+                    break
+                following.append(nxt.strip())
+            body = "".join(following)
+        if body:
+            memos.append(f"{m.group(1)}: {body}")
+    return "\n".join(memos)
 
 
-def find_phrase_line(text):
-    # 行頭が音名の日も「|」の日もあるので、「|」があり音名が並ぶ行を探す
+def find_phrase_segments(text):
+    # 「|」で区切った1行の日は、その区切りがコードごとのまとまり
     for line in text.splitlines():
         if "|" in line and re.match(r"\s*[|A-G]", line) and len(re.findall(r"[A-G]", line)) >= 3:
-            return line
-    raise ValueError("音名の行(| で区切られた行)が見つかりません")
+            return line.split("|")
+    # 「フレーズ」の見出しの下に「Dm7：E – F – A – C」とコードごとに1行ずつ書く日もある。
+    # 「2小節目（Cmaj7）」のような小節の見出しは音ではないので飛ばす
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip().startswith("フレーズ")), None)
+    if start is not None:
+        segments = []
+        for line in lines[start + 1:]:
+            if not line.strip():
+                break
+            if "小節目" in line or line.strip().startswith("※"):
+                continue
+            seg = re.sub(r"^\s*[A-G][^\s：:]*\s*[：:]\s*", "", line)
+            if re.match(r"\s*[A-G]", seg):
+                segments.append(seg)
+        if segments:
+            return segments
+    raise ValueError("音名の行が見つかりません")
 
 
 # 「（E – D♯ – C♯ は3連符）」の3連符の組と、「D（4分）」のような長さつきの音
@@ -151,7 +185,7 @@ def main():
     if semi_shift > 6:
         semi_shift -= 12
         letter_shift -= 7
-    segments = [s for s in (parse_segment(seg) for seg in find_phrase_line(text).split("|")) if s]
+    segments = [s for s in (parse_segment(seg) for seg in find_phrase_segments(text)) if s]
     chords = find_chords(text, key_phrase)
     if len(chords) != len(segments):
         print(f"注意: コード{len(chords)}個と区切り{len(segments)}個の数が合いません", file=sys.stderr)
