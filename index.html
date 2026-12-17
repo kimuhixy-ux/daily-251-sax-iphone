@@ -3296,6 +3296,145 @@ function transposeChordFigure(figure, key){
   const awkward = Math.abs(acc) > 1 || ["Cb","Fb","E#","B#"].includes(name);
   return (awkward ? KEYS[newPc] : name) + figure.slice(m[0].length);
 }
+/* ---------- 今日のポイントの自動解説 ---------- */
+// 解説のない曲でも、表示中の楽譜(移調済みの音とコード)から読み取れる特徴を文にする。
+// 移調後の音を見るので、キーを変えても解説の音名が譜面と食い違わない
+function chordInfo(label){
+  const m = /^([A-G])([#b]?)(.*)$/.exec((label || "").split("/")[0]);
+  if (!m) return null;
+  const q = m[3];
+  const halfDim = /m7b5|ø/.test(q);
+  const dim = !halfDim && /dim|°/.test(q);
+  const minor = halfDim || dim || /^(m(?!aj)|min|-)/.test(q);
+  const maj7 = /maj|M7|Δ|△/.test(q);
+  const seventh = /7|9|11|13|alt/.test(q);
+  return {
+    label, rootPc: CHROMATIC_PC[m[1] + m[2]], halfDim, dim, minor, maj7,
+    aug: /\+|aug|#5/.test(q), alt: /alt/.test(q), sixth: /(^|m)6/.test(q),
+    seventh, dominant: seventh && !minor && !maj7 && !dim
+  };
+}
+// コードから見た音の働き。tensionはドミナント上の緊張音(オルタード)
+function toneRole(semi, c){
+  const ct = name => ({ name, chordTone: true });
+  const ten = (name, altered) => ({ name, chordTone: false, altered });
+  switch (semi){
+    case 0: return ct("ルート");
+    case 1: return ten("♭9th", true);
+    case 2: return ten("9th", false);
+    case 3: return c.minor ? ct("3rd") : ten("♯9th", true);
+    case 4: return c.minor ? null : ct("3rd");
+    case 5: return ten("11th", false);
+    case 6: return (c.halfDim || c.dim) ? ct("♭5th") : ten("♯11th", false);
+    // altコードは5度を♭5/♯5に変えた和音なので、ナチュラルの5度はコードの音と呼ばない
+    case 7: return (c.aug || c.alt || c.halfDim || c.dim) ? null : ct("5th");
+    case 8: return c.aug ? ct("♯5th") : ten("♭13th", true);
+    case 9: return c.dim ? ct("7th") : c.sixth ? ct("6th") : ten("13th", false);
+    case 10: return (c.seventh && !c.maj7 && !c.dim) ? ct("7th") : null;
+    case 11: return c.maj7 ? ct("7th") : null;
+  }
+  return null;
+}
+function noteLabel(n){
+  return n.letter + ({ 1: "♯", 2: "♯♯", "-1": "♭", "-2": "♭♭" }[n.accidental] || "");
+}
+// 休符と装飾音(長さ0)を除いた音に、鳴っているコードと働きを添える
+function analyzeNotes(notes, chordPlan){
+  const events = chordPlan.events
+    .map(e => ({ ...e, at: e.barIndex * BEATS_PER_BAR + e.beatInBar, info: chordInfo(e.label) }))
+    .sort((a, b) => a.at - b.at);
+  return notes.filter(n => !n.rest && n.letter && n.duration > 1e-6).map(n => {
+    const at = n.barIndex * BEATS_PER_BAR + n.beatInBar;
+    const ev = events.filter(e => e.at <= at + 1e-6).pop();
+    const pc = (NATURAL_PC[n.letter] + n.accidental + 12) % 12;
+    const role = ev && ev.info ? toneRole((pc - ev.info.rootPc + 12) % 12, ev.info) : null;
+    return { n, at, midi: (n.octave + 1) * 12 + NATURAL_PC[n.letter] + n.accidental, ev, role,
+      onBeat: Math.abs(n.beatInBar - Math.round(n.beatInBar)) < 1e-6 };
+  });
+}
+const describe = a => `${a.ev.label}の${a.role.name}（${noteLabel(a.n)}）`;
+// ドミナント以外の上の♭9などは「テンション」と呼べないので、文にするのは自然な音だけ
+const nameable = a => a.role && (a.role.chordTone || !a.role.altered || a.ev.info.dominant);
+// コードの変わり目で7th→3rd(または3rd→7th)と2半音以内でつながる箇所
+function findGuideTone(list){
+  for (let i = 1; i < list.length; i++){
+    const [p, q] = [list[i - 1], list[i]];
+    if (!p.role || !q.role || !p.ev || p.ev === q.ev) continue;
+    const pair = `${p.role.name}>${q.role.name}`;
+    const step = Math.abs(p.midi - q.midi);
+    if ((pair === "7th>3rd" || pair === "3rd>7th") && step <= 2){
+      const how = step === 0 ? "同じ音のまま" : step === 1 ? "半音で" : "全音で";
+      return { text: `${describe(p)}から${describe(q)}へ${how}つながり、コードの変わり目がはっきり聞こえます。`,
+        drill: `${noteLabel(p.n)}→${noteLabel(q.n)}` };
+    }
+  }
+  return null;
+}
+// 目標のコードトーン(拍の頭)を、直前の2音が上下から2半音以内で挟む形
+function findEnclosure(list){
+  for (let i = 2; i < list.length; i++){
+    const [a, b, t] = [list[i - 2], list[i - 1], list[i]];
+    if (!t.role || !t.role.chordTone || !t.onBeat) continue;
+    const da = a.midi - t.midi, db = b.midi - t.midi;
+    if (da * db < 0 && Math.abs(da) <= 2 && Math.abs(db) <= 2){
+      return { text: `${noteLabel(a.n)}–${noteLabel(b.n)}で上下から挟んで${describe(t)}に入るエンクロージャー（囲い込み）で、狙いの音が引き立ちます。`,
+        drill: `${noteLabel(a.n)}–${noteLabel(b.n)}–${noteLabel(t.n)}` };
+    }
+  }
+  return null;
+}
+// コードにない音から、拍の頭のコードトーンへ半音で寄る形
+function findApproach(list){
+  for (let i = 1; i < list.length; i++){
+    const [a, t] = [list[i - 1], list[i]];
+    if (!t.role || !t.role.chordTone || !t.onBeat || Math.abs(a.midi - t.midi) !== 1) continue;
+    if (a.role && a.role.chordTone) continue;
+    return { text: `${noteLabel(a.n)}は次の${describe(t)}へ半音で寄るクロマチック・アプローチです。`,
+      drill: `${noteLabel(a.n)}→${noteLabel(t.n)}` };
+  }
+  return null;
+}
+function findAlteredTension(list){
+  const a = list.find(x => x.role && x.role.altered && x.ev.info.dominant);
+  return a ? `${a.ev.label}の上で${noteLabel(a.n)}（${a.role.name}）を使い、オルタードの緊張感を出しています。` : "";
+}
+// 同じコードの中で、コードトーンを4つ続けて一方向に進む形
+function findArpeggio(list){
+  for (let i = 3; i < list.length; i++){
+    const run = list.slice(i - 3, i + 1);
+    if (!run.every(x => x.role && x.role.chordTone && x.ev === run[0].ev)) continue;
+    const diffs = run.slice(1).map((x, j) => x.midi - run[j].midi);
+    if (diffs.every(d => d >= 3 && d <= 5) || diffs.every(d => d <= -3 && d >= -5)){
+      const dir = diffs[0] > 0 ? "上る" : "下る";
+      return `${run.map(x => noteLabel(x.n)).join("–")}は${run[0].ev.label}のコードトーンを順に${dir}アルペジオで、コードの形がそのまま見えます。`;
+    }
+  }
+  return "";
+}
+function explainPhrase(notes, chordPlan){
+  const list = analyzeNotes(notes, chordPlan);
+  if (!list.some(x => x.role)) return "";
+  const lines = [];
+  const first = list[0], last = list[list.length - 1];
+  if (nameable(first)) lines.push(`${describe(first)}から入ります。`);
+  const enclosure = findEnclosure(list);
+  // エンクロージャーの2音目も半音アプローチに当たることが多く、同じ箇所を二度説明しないため
+  const moves = [findGuideTone(list), enclosure, enclosure ? null : findApproach(list)].filter(Boolean);
+  moves.slice(0, 2).forEach(m => lines.push(m.text));
+  [findAlteredTension(list), findArpeggio(list)].filter(Boolean).forEach(t => lines.push(t));
+  if (notes.some(n => !n.rest && Math.abs(n.duration * 3 - Math.round(n.duration * 3)) < 1e-6 && Math.round(n.duration * 3) % 3 !== 0)){
+    lines.push("3連符が入るので、拍の頭がずれないよう数えながら吹きましょう。");
+  }
+  if (last.role && last.role.chordTone && last !== first) lines.push(`最後は${describe(last)}に着地します。`);
+  const drill = moves[0]
+    ? `まず${moves[0].drill}のつながりだけをゆっくり繰り返し、慣れたら全体を通して吹いてください。`
+    : "伴奏(iReal Proなど)を鳴らしながらゆっくり吹き、各コードの頭の音がどう響くか耳で確かめてください。";
+  return `${lines.join("")}\n練習: ${drill}`;
+}
+function showTip(chordsDisplay, notes, chordPlan){
+  const auto = explainPhrase(notes, chordPlan);
+  document.getElementById("tip").textContent = auto ? `${chordsDisplay}\n${auto}` : chordsDisplay;
+}
 // Museのメモは取りこみ時にCへ移した音名・コード名を{}で囲んである。{}の中だけを
 // 選んだキーへ移すのは、日本語の文中の英字を音名と取り違えないため
 function tipInKey(tip, key){
@@ -4530,7 +4669,7 @@ async function render(){
     const numLabel = `#${String(phrase.number).padStart(2, "0")}`;
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} ${numLabel} / Key: ${phrase.key}`;
     document.getElementById("phraseName").textContent = `${ORIGINAL_SOURCE_TITLE} ${numLabel}`;
-    document.getElementById("tip").textContent = phrase.chordsDisplay;
+    showTip(phrase.chordsDisplay, notes, chordPlan);
     currentPractice = {
       title: `${ORIGINAL_SOURCE_TITLE} ${numLabel}`,
       mode: "Original",
@@ -4555,7 +4694,7 @@ async function render(){
     currentNotes = notes;
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} / Key: ${phrase.key}`;
     document.getElementById("phraseName").textContent = phrase.title;
-    document.getElementById("tip").textContent = phrase.chordsDisplay;
+    showTip(phrase.chordsDisplay, notes, chordPlan);
     currentPractice = {
       title: phrase.title,
       mode: "Original",
@@ -4574,7 +4713,7 @@ async function render(){
     const numLabel = `#${String(phrase.number).padStart(2, "0")}`;
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} ${numLabel} / Key: ${key}`;
     document.getElementById("phraseName").textContent = `${CHAD_LB_SOURCE_TITLE} ${numLabel}`;
-    document.getElementById("tip").textContent = transposed.chordsDisplay;
+    showTip(transposed.chordsDisplay, notes, chordPlan);
     currentPractice = {
       title: `${CHAD_LB_SOURCE_TITLE} ${numLabel} ${key}`,
       mode: "Major",
@@ -4600,7 +4739,7 @@ async function render(){
     currentNotes = notes;
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} / Key: ${key}`;
     document.getElementById("phraseName").textContent = phrase.title;
-    document.getElementById("tip").textContent = transposed.chordsDisplay;
+    showTip(transposed.chordsDisplay, notes, chordPlan);
     currentPractice = {
       title: `${phrase.title} ${key}`,
       mode: "Major",
@@ -4664,7 +4803,8 @@ async function render(){
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} / Key: ${key}`;
     document.getElementById("phraseName").textContent = phrase.title;
     // Museのように曲ごとのメモ(tip)を持つデータは、コード進行の下に続けて出す
-    document.getElementById("tip").textContent = phrase.tip ? `${transposed.chordsDisplay}\n${tipInKey(phrase.tip, key)}` : transposed.chordsDisplay;
+    if (phrase.tip) document.getElementById("tip").textContent = `${transposed.chordsDisplay}\n${tipInKey(phrase.tip, key)}`;
+    else showTip(transposed.chordsDisplay, notes, chordPlan);
     currentPractice = {
       title: `${phrase.title} ${key}`,
       // dorianは単一のマイナー7thコードを弾く練習、dominant7thは
@@ -4697,7 +4837,7 @@ async function render(){
     currentNotes = notes;
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} / Key: ${key}`;
     document.getElementById("phraseName").textContent = phrase.title;
-    document.getElementById("tip").textContent = transposed.chordsDisplay;
+    showTip(transposed.chordsDisplay, notes, chordPlan);
     currentPractice = {
       title: `${phrase.title} ${key}`,
       mode: "Major",
