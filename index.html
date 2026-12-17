@@ -3296,6 +3296,15 @@ function transposeChordFigure(figure, key){
   const awkward = Math.abs(acc) > 1 || ["Cb","Fb","E#","B#"].includes(name);
   return (awkward ? KEYS[newPc] : name) + figure.slice(m[0].length);
 }
+// Museのメモは取りこみ時にCへ移した音名・コード名を{}で囲んである。{}の中だけを
+// 選んだキーへ移すのは、日本語の文中の英字を音名と取り違えないため
+function tipInKey(tip, key){
+  return tip.replace(/\{([^{}]+)\}/g, (_, name) => {
+    const moved = transposeChordFigure(name, key);
+    // 単音はメールと同じ♯♭で見せ、コード名はコード表示とそろえて#/bのままにする
+    return /^[A-G][#b]?$/.test(moved) ? moved.replace("#", "♯").replace("b", "♭") : moved;
+  });
+}
 // approach_enclosureカテゴリはChad_LBの教則本をXMLインポートしたもので、
 // chad_lbと違いii-V-Iではなく曲ごとの実際のコード(ここでは全曲Cmaj7の
 // ヴァンプ)を持つため、bars内のコード記号自体を移調する。
@@ -4655,7 +4664,7 @@ async function render(){
     document.getElementById("dateLine").textContent = `${today} / ${catLabel} / Key: ${key}`;
     document.getElementById("phraseName").textContent = phrase.title;
     // Museのように曲ごとのメモ(tip)を持つデータは、コード進行の下に続けて出す
-    document.getElementById("tip").textContent = phrase.tip ? `${transposed.chordsDisplay}\n${phrase.tip}` : transposed.chordsDisplay;
+    document.getElementById("tip").textContent = phrase.tip ? `${transposed.chordsDisplay}\n${tipInKey(phrase.tip, key)}` : transposed.chordsDisplay;
     currentPractice = {
       title: `${phrase.title} ${key}`,
       // dorianは単一のマイナー7thコードを弾く練習、dominant7thは

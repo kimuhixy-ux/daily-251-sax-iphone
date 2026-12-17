@@ -163,6 +163,20 @@ def transpose_chord(chord, letter_shift, semi_shift):
     return nl + {1: "#", -1: "b", 0: ""}.get(na, "") + m.group(2)
 
 
+# メモの中の音名(C♯)とコード名(Em7b5)。「3rd」「♭7th」「VからI」のような度数は拾わない
+MEMO_NAME = re.compile(
+    r"(?<![A-Za-z0-9{])([A-G][♯#♭b]?(?:maj|min|m|dim|aug|sus|alt|add|ø|°|\+|\d|[♯#♭b]\d)*)(?![A-Za-z])")
+
+
+def mark_memo_names(memo, letter_shift, semi_shift):
+    # 楽譜と同じくCへ移して{}で囲んでおく。アプリはキーを選び直したとき{}の中だけを
+    # 移調するので、日本語の文中の英字を音名と取り違えて書き換えることがない
+    def repl(m):
+        name = m.group(1).replace("♯", "#").replace("♭", "b")
+        return "{" + transpose_chord(name, letter_shift, semi_shift) + "}"
+    return MEMO_NAME.sub(repl, memo)
+
+
 def build_bars(segments, chords, notes, letter_shift, semi_shift):
     # 各区切りの頭の音がある小節に、その区切りのコードを置く
     total_bars = notes[-1]["barIndex"] + 1
@@ -200,7 +214,7 @@ def main():
         tune["mode"] = "Minor"
     memo = find_memo(text)
     if memo:
-        tune["tip"] = memo
+        tune["tip"] = mark_memo_names(memo, letter_shift, semi_shift)
     DIR.mkdir(parents=True, exist_ok=True)
     (DIR / f"{file_id}.json").write_text(json.dumps(tune, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     manifest_path = DIR / "manifest.json"
