@@ -1,0 +1,107 @@
+{
+ "id": "muse_2026-12-17",
+ "title": "Muse 2026-12-17 マイナーの導音",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7b5",
+   "G7"
+  ],
+  [
+   "Cm"
+  ]
+ ],
+ "chordsDisplay": "Dm7b5 G7 | Cm",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: 前半はコードトーンを積み上げ、A7のC♯がDマイナーの主音Dへ半音で解決する導音として働くため、マイナーの終止感がはっきりします。最後はFからEを経てDに着地し、短いながら歌える形になっています。\n5分練習: まず8分音符の流れをゆっくり吹き、C♯からDへの解決だけを数回繰り返してください。慣れたら全体を通し、最後のF–E–Dをなめらかにつなげて吹いてください。"
+}
