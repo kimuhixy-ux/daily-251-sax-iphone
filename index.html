@@ -4165,19 +4165,25 @@ function getChordPlan(category, variant, key, phrase){
 // XMLインポート曲は他カテゴリと違いdata/*.jsonから非同期で読み込む。
 // ユーザーが今後もXMLファイルを増やしていく運用のため、index.htmlを
 // 書き換えずにJSONを追加するだけで反映できるようにするための設計。
+// 1曲だけ読めなかったときにカテゴリー全体が「曲なし」にならないよう、失敗した曲はnullにして
+// 後で除く。電波の弱い所で100曲を一度に読むと何曲か落ちることがあるので、1回だけ読み直す
+function fetchTune(url, retry = 1){
+  return fetch(url).then(res => res.json())
+    .catch(() => retry > 0 ? fetchTune(url, retry - 1) : null);
+}
 let XML_PHRASES = [];
 let xmlPhrasesLoadPromise = null;
 function loadXmlPhrases(){
   return fetch("data/xml_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/xml_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/xml_scores/${entry.file}`)
     )))
-    .then(tunes => { XML_PHRASES = tunes; })
+    .then(tunes => { XML_PHRASES = tunes.filter(Boolean); return XML_PHRASES.length > 0; })
     .catch(() => { XML_PHRASES = []; });
 }
 function ensureXmlPhrasesLoaded(){
-  if (!xmlPhrasesLoadPromise) xmlPhrasesLoadPromise = loadXmlPhrases();
+  if (!xmlPhrasesLoadPromise) xmlPhrasesLoadPromise = loadXmlPhrases().then(ok => { if (!ok) xmlPhrasesLoadPromise = null; });
   return xmlPhrasesLoadPromise;
 }
 // アプローチ&エンクロージャー(Chad LB教則本のXMLインポート)もxmlカテゴリと
@@ -4189,13 +4195,13 @@ function loadApproachEnclosurePhrases(){
   return fetch("data/approach_enclosure_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/approach_enclosure_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/approach_enclosure_scores/${entry.file}`)
     )))
-    .then(tunes => { APPROACH_ENCLOSURE_PHRASES = tunes; })
+    .then(tunes => { APPROACH_ENCLOSURE_PHRASES = tunes.filter(Boolean); return APPROACH_ENCLOSURE_PHRASES.length > 0; })
     .catch(() => { APPROACH_ENCLOSURE_PHRASES = []; });
 }
 function ensureApproachEnclosurePhrasesLoaded(){
-  if (!approachEnclosurePhrasesLoadPromise) approachEnclosurePhrasesLoadPromise = loadApproachEnclosurePhrases();
+  if (!approachEnclosurePhrasesLoadPromise) approachEnclosurePhrasesLoadPromise = loadApproachEnclosurePhrases().then(ok => { if (!ok) approachEnclosurePhrasesLoadPromise = null; });
   return approachEnclosurePhrasesLoadPromise;
 }
 // ジェイミー・メジャー251/V7+9/マイナー251の3カテゴリも同じ非同期読み込みの
@@ -4206,13 +4212,13 @@ function loadJameyMajor251Phrases(){
   return fetch("data/jamey_major251_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/jamey_major251_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/jamey_major251_scores/${entry.file}`)
     )))
-    .then(tunes => { JAMEY_MAJOR251_PHRASES = tunes; })
+    .then(tunes => { JAMEY_MAJOR251_PHRASES = tunes.filter(Boolean); return JAMEY_MAJOR251_PHRASES.length > 0; })
     .catch(() => { JAMEY_MAJOR251_PHRASES = []; });
 }
 function ensureJameyMajor251PhrasesLoaded(){
-  if (!jameyMajor251LoadPromise) jameyMajor251LoadPromise = loadJameyMajor251Phrases();
+  if (!jameyMajor251LoadPromise) jameyMajor251LoadPromise = loadJameyMajor251Phrases().then(ok => { if (!ok) jameyMajor251LoadPromise = null; });
   return jameyMajor251LoadPromise;
 }
 let JAMEY_V79_PHRASES = [];
@@ -4221,13 +4227,13 @@ function loadJameyV79Phrases(){
   return fetch("data/jamey_v79_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/jamey_v79_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/jamey_v79_scores/${entry.file}`)
     )))
-    .then(tunes => { JAMEY_V79_PHRASES = tunes; })
+    .then(tunes => { JAMEY_V79_PHRASES = tunes.filter(Boolean); return JAMEY_V79_PHRASES.length > 0; })
     .catch(() => { JAMEY_V79_PHRASES = []; });
 }
 function ensureJameyV79PhrasesLoaded(){
-  if (!jameyV79LoadPromise) jameyV79LoadPromise = loadJameyV79Phrases();
+  if (!jameyV79LoadPromise) jameyV79LoadPromise = loadJameyV79Phrases().then(ok => { if (!ok) jameyV79LoadPromise = null; });
   return jameyV79LoadPromise;
 }
 let JAMEY_MINOR251_PHRASES = [];
@@ -4236,13 +4242,13 @@ function loadJameyMinor251Phrases(){
   return fetch("data/jamey_minor251_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/jamey_minor251_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/jamey_minor251_scores/${entry.file}`)
     )))
-    .then(tunes => { JAMEY_MINOR251_PHRASES = tunes; })
+    .then(tunes => { JAMEY_MINOR251_PHRASES = tunes.filter(Boolean); return JAMEY_MINOR251_PHRASES.length > 0; })
     .catch(() => { JAMEY_MINOR251_PHRASES = []; });
 }
 function ensureJameyMinor251PhrasesLoaded(){
-  if (!jameyMinor251LoadPromise) jameyMinor251LoadPromise = loadJameyMinor251Phrases();
+  if (!jameyMinor251LoadPromise) jameyMinor251LoadPromise = loadJameyMinor251Phrases().then(ok => { if (!ok) jameyMinor251LoadPromise = null; });
   return jameyMinor251LoadPromise;
 }
 let LICKS_MINOR251_PHRASES = [];
@@ -4251,13 +4257,13 @@ function loadLicksMinor251Phrases(){
   return fetch("data/licks_minor251_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/licks_minor251_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/licks_minor251_scores/${entry.file}`)
     )))
-    .then(tunes => { LICKS_MINOR251_PHRASES = tunes; })
+    .then(tunes => { LICKS_MINOR251_PHRASES = tunes.filter(Boolean); return LICKS_MINOR251_PHRASES.length > 0; })
     .catch(() => { LICKS_MINOR251_PHRASES = []; });
 }
 function ensureLicksMinor251PhrasesLoaded(){
-  if (!licksMinor251LoadPromise) licksMinor251LoadPromise = loadLicksMinor251Phrases();
+  if (!licksMinor251LoadPromise) licksMinor251LoadPromise = loadLicksMinor251Phrases().then(ok => { if (!ok) licksMinor251LoadPromise = null; });
   return licksMinor251LoadPromise;
 }
 let DORIAN_PHRASES = [];
@@ -4266,13 +4272,13 @@ function loadDorianPhrases(){
   return fetch("data/dorian_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/dorian_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/dorian_scores/${entry.file}`)
     )))
-    .then(tunes => { DORIAN_PHRASES = tunes; })
+    .then(tunes => { DORIAN_PHRASES = tunes.filter(Boolean); return DORIAN_PHRASES.length > 0; })
     .catch(() => { DORIAN_PHRASES = []; });
 }
 function ensureDorianPhrasesLoaded(){
-  if (!dorianLoadPromise) dorianLoadPromise = loadDorianPhrases();
+  if (!dorianLoadPromise) dorianLoadPromise = loadDorianPhrases().then(ok => { if (!ok) dorianLoadPromise = null; });
   return dorianLoadPromise;
 }
 let DOMINANT7TH_PHRASES = [];
@@ -4281,13 +4287,13 @@ function loadDominant7thPhrases(){
   return fetch("data/dominant7th_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/dominant7th_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/dominant7th_scores/${entry.file}`)
     )))
-    .then(tunes => { DOMINANT7TH_PHRASES = tunes; })
+    .then(tunes => { DOMINANT7TH_PHRASES = tunes.filter(Boolean); return DOMINANT7TH_PHRASES.length > 0; })
     .catch(() => { DOMINANT7TH_PHRASES = []; });
 }
 function ensureDominant7thPhrasesLoaded(){
-  if (!dominant7thLoadPromise) dominant7thLoadPromise = loadDominant7thPhrases();
+  if (!dominant7thLoadPromise) dominant7thLoadPromise = loadDominant7thPhrases().then(ok => { if (!ok) dominant7thLoadPromise = null; });
   return dominant7thLoadPromise;
 }
 let MAJOR1625_PHRASES = [];
@@ -4296,13 +4302,13 @@ function loadMajor1625Phrases(){
   return fetch("data/major1625_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/major1625_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/major1625_scores/${entry.file}`)
     )))
-    .then(tunes => { MAJOR1625_PHRASES = tunes; })
+    .then(tunes => { MAJOR1625_PHRASES = tunes.filter(Boolean); return MAJOR1625_PHRASES.length > 0; })
     .catch(() => { MAJOR1625_PHRASES = []; });
 }
 function ensureMajor1625PhrasesLoaded(){
-  if (!major1625LoadPromise) major1625LoadPromise = loadMajor1625Phrases();
+  if (!major1625LoadPromise) major1625LoadPromise = loadMajor1625Phrases().then(ok => { if (!ok) major1625LoadPromise = null; });
   return major1625LoadPromise;
 }
 let MINOR1625_PHRASES = [];
@@ -4311,13 +4317,13 @@ function loadMinor1625Phrases(){
   return fetch("data/minor1625_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/minor1625_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/minor1625_scores/${entry.file}`)
     )))
-    .then(tunes => { MINOR1625_PHRASES = tunes; })
+    .then(tunes => { MINOR1625_PHRASES = tunes.filter(Boolean); return MINOR1625_PHRASES.length > 0; })
     .catch(() => { MINOR1625_PHRASES = []; });
 }
 function ensureMinor1625PhrasesLoaded(){
-  if (!minor1625LoadPromise) minor1625LoadPromise = loadMinor1625Phrases();
+  if (!minor1625LoadPromise) minor1625LoadPromise = loadMinor1625Phrases().then(ok => { if (!ok) minor1625LoadPromise = null; });
   return minor1625LoadPromise;
 }
 let MAJOR2516_PHRASES = [];
@@ -4326,13 +4332,13 @@ function loadMajor2516Phrases(){
   return fetch("data/major2516_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/major2516_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/major2516_scores/${entry.file}`)
     )))
-    .then(tunes => { MAJOR2516_PHRASES = tunes; })
+    .then(tunes => { MAJOR2516_PHRASES = tunes.filter(Boolean); return MAJOR2516_PHRASES.length > 0; })
     .catch(() => { MAJOR2516_PHRASES = []; });
 }
 function ensureMajor2516PhrasesLoaded(){
-  if (!major2516LoadPromise) major2516LoadPromise = loadMajor2516Phrases();
+  if (!major2516LoadPromise) major2516LoadPromise = loadMajor2516Phrases().then(ok => { if (!ok) major2516LoadPromise = null; });
   return major2516LoadPromise;
 }
 let MINOR2516_PHRASES = [];
@@ -4341,13 +4347,13 @@ function loadMinor2516Phrases(){
   return fetch("data/minor2516_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/minor2516_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/minor2516_scores/${entry.file}`)
     )))
-    .then(tunes => { MINOR2516_PHRASES = tunes; })
+    .then(tunes => { MINOR2516_PHRASES = tunes.filter(Boolean); return MINOR2516_PHRASES.length > 0; })
     .catch(() => { MINOR2516_PHRASES = []; });
 }
 function ensureMinor2516PhrasesLoaded(){
-  if (!minor2516LoadPromise) minor2516LoadPromise = loadMinor2516Phrases();
+  if (!minor2516LoadPromise) minor2516LoadPromise = loadMinor2516Phrases().then(ok => { if (!ok) minor2516LoadPromise = null; });
   return minor2516LoadPromise;
 }
 let COLTRANE1001_PHRASES = [];
@@ -4356,13 +4362,13 @@ function loadColtrane1001Phrases(){
   return fetch("data/coltrane1001_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/coltrane1001_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/coltrane1001_scores/${entry.file}`)
     )))
-    .then(tunes => { COLTRANE1001_PHRASES = tunes; })
+    .then(tunes => { COLTRANE1001_PHRASES = tunes.filter(Boolean); return COLTRANE1001_PHRASES.length > 0; })
     .catch(() => { COLTRANE1001_PHRASES = []; });
 }
 function ensureColtrane1001PhrasesLoaded(){
-  if (!coltrane1001LoadPromise) coltrane1001LoadPromise = loadColtrane1001Phrases();
+  if (!coltrane1001LoadPromise) coltrane1001LoadPromise = loadColtrane1001Phrases().then(ok => { if (!ok) coltrane1001LoadPromise = null; });
   return coltrane1001LoadPromise;
 }
 let MAJOR251_PHRASES = [];
@@ -4371,13 +4377,13 @@ function loadMajor251Phrases(){
   return fetch("data/major251_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/major251_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/major251_scores/${entry.file}`)
     )))
-    .then(tunes => { MAJOR251_PHRASES = tunes; })
+    .then(tunes => { MAJOR251_PHRASES = tunes.filter(Boolean); return MAJOR251_PHRASES.length > 0; })
     .catch(() => { MAJOR251_PHRASES = []; });
 }
 function ensureMajor251PhrasesLoaded(){
-  if (!major251LoadPromise) major251LoadPromise = loadMajor251Phrases();
+  if (!major251LoadPromise) major251LoadPromise = loadMajor251Phrases().then(ok => { if (!ok) major251LoadPromise = null; });
   return major251LoadPromise;
 }
 let MINOR251_PHRASES = [];
@@ -4386,13 +4392,13 @@ function loadMinor251Phrases(){
   return fetch("data/minor251_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/minor251_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/minor251_scores/${entry.file}`)
     )))
-    .then(tunes => { MINOR251_PHRASES = tunes; })
+    .then(tunes => { MINOR251_PHRASES = tunes.filter(Boolean); return MINOR251_PHRASES.length > 0; })
     .catch(() => { MINOR251_PHRASES = []; });
 }
 function ensureMinor251PhrasesLoaded(){
-  if (!minor251LoadPromise) minor251LoadPromise = loadMinor251Phrases();
+  if (!minor251LoadPromise) minor251LoadPromise = loadMinor251Phrases().then(ok => { if (!ok) minor251LoadPromise = null; });
   return minor251LoadPromise;
 }
 // AI-minor251は1001minor251と同じⅱø7-Ⅴ7alt-ⅰ6進行のAI作曲版。
@@ -4403,13 +4409,13 @@ function loadAiMinor251Phrases(){
   return fetch("data/ai_minor251_scores/manifest.json")
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/ai_minor251_scores/${entry.file}`).then(res => res.json())
+      fetchTune(`data/ai_minor251_scores/${entry.file}`)
     )))
-    .then(tunes => { AI_MINOR251_PHRASES = tunes; })
+    .then(tunes => { AI_MINOR251_PHRASES = tunes.filter(Boolean); return AI_MINOR251_PHRASES.length > 0; })
     .catch(() => { AI_MINOR251_PHRASES = []; });
 }
 function ensureAiMinor251PhrasesLoaded(){
-  if (!aiMinor251LoadPromise) aiMinor251LoadPromise = loadAiMinor251Phrases();
+  if (!aiMinor251LoadPromise) aiMinor251LoadPromise = loadAiMinor251Phrases().then(ok => { if (!ok) aiMinor251LoadPromise = null; });
   return aiMinor251LoadPromise;
 }
 // AI-major251以降の5カテゴリーも、進行は対応する1001系とまったく同じで
@@ -4447,13 +4453,13 @@ function loadAiPhrases(category){
   return fetch(`data/${dir}/manifest.json`)
     .then(res => res.ok ? res.json() : [])
     .then(manifest => Promise.all(manifest.map(entry =>
-      fetch(`data/${dir}/${entry.file}`).then(res => res.json())
+      fetchTune(`data/${dir}/${entry.file}`)
     )))
-    .then(tunes => { AI_PHRASES[category] = tunes; })
+    .then(tunes => { AI_PHRASES[category] = tunes.filter(Boolean); return AI_PHRASES[category].length > 0; })
     .catch(() => { AI_PHRASES[category] = []; });
 }
 function ensureAiPhrasesLoaded(category){
-  if (!aiLoadPromises[category]) aiLoadPromises[category] = loadAiPhrases(category);
+  if (!aiLoadPromises[category]) aiLoadPromises[category] = loadAiPhrases(category).then(ok => { if (!ok) aiLoadPromises[category] = null; });
   return aiLoadPromises[category];
 }
 function getPhrasePool(category, variant){
