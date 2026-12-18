@@ -1,0 +1,106 @@
+{
+ "id": "muse_2026-12-18",
+ "title": "Muse 2026-12-18 テンション13th",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7",
+   "G7"
+  ],
+  [
+   "Cmaj7"
+  ]
+ ],
+ "chordsDisplay": "Dm7 G7 | Cmaj7",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: {Dm7}では9thの{E}と11thの{G}まで上がり、{G7}では13thの{E}を経て{B}へ下るため、ドミナントの明るい色がはっきりします。最後は{B}から{Cmaj7}の{C}へ半音で解決するので、着地が自然に聞こえます。\n5分練習: まず{Dm7}と{G7}の8音をゆっくりつなぎ、{F}から{B}までの下行を歌ってから吹いてください。次に{B}から{C}への半音解決を意識し、最後の{C}を長く伸ばして繰り返してください。"
+}
