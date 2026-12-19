@@ -1,0 +1,73 @@
+{
+ "id": "muse_2026-12-19",
+ "title": "Muse 2026-12-19 3連符アプローチ",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7b5",
+   "G7"
+  ],
+  []
+ ],
+ "chordsDisplay": "Dm7b5 G7 | ",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 1.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 2.0,
+   "letter": "E",
+   "octave": 4,
+   "accidental": -1
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: 3連符で{C}マイナーの音階を下り、{Bb}から{B}への半音で{G7}の第3音へ滑り込むため、短調の解決感がはっきりします。最後は{G}から{Eb}へ順次下り、{Cm}の第3音で落ち着きます。\n5分練習: まず3連符だけをメトロノームに合わせてゆっくり繰り返し、1拍に3音を均等に入れてください。慣れたら全体を通し、{B}を少し強調して吹いてください。"
+}
