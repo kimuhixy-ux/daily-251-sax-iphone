@@ -2935,6 +2935,8 @@ function irealChord(chord){
   const slash = chord.indexOf("/");
   if (slash >= 0) return irealChord(chord.slice(0, slash)) + chord.slice(slash);
   return chord
+    // マイナーメジャー7(AmMaj7)はiReal Proでは"-^7"。下のm7/m置換より先に変換しないと崩れる
+    .replace("mMaj7", "-^7")
     .replace("maj7", "^7")
     .replace("m7b5", "h7")
     .replace("m6", "-6")
@@ -3306,7 +3308,8 @@ function chordInfo(label){
   const halfDim = /m7b5|ø/.test(q);
   const dim = !halfDim && /dim|°/.test(q);
   const minor = halfDim || dim || /^(m(?!aj)|min|-)/.test(q);
-  const maj7 = /maj|M7|Δ|△/.test(q);
+  // "mMaj7"の大文字Majも長7度として扱う(小文字maj判定だけだと♭7扱いの解説になる)
+  const maj7 = /maj|Maj|M7|Δ|△/.test(q);
   const seventh = /7|9|11|13|alt/.test(q);
   return {
     label, rootPc: CHROMATIC_PC[m[1] + m[2]], halfDim, dim, minor, maj7,
@@ -3612,7 +3615,9 @@ const QUALITY_DEGREE_TABLE = {
   "m7b5": [["1",true],["b9",false],["9",false],["b3",true],["3",false],["11",false],["b5",true],["5",false],["b13",false],["13",false],["b7",true],["7",false]],
   "m6":   [["1",true],["b9",false],["9",false],["b3",true],["3",false],["11",false],["#11",false],["5",true],["b13",false],["6",true],["b7",false],["7",false]],
   // 短3和音。m7と違い♭7はコードトーンではなくテンション扱いになる
-  "m":    [["1",true],["b9",false],["9",false],["b3",true],["3",false],["11",false],["#11",false],["5",true],["b13",false],["13",false],["b7",false],["7",false]]
+  "m":    [["1",true],["b9",false],["9",false],["b3",true],["3",false],["11",false],["#11",false],["5",true],["b13",false],["13",false],["b7",false],["7",false]],
+  // マイナーメジャー7(More #2で使用)。短3度と長7度がコードトーン
+  "mMaj7": [["1",true],["b9",false],["9",false],["b3",true],["3",false],["11",false],["#11",false],["5",true],["b13",false],["13",false],["b7",false],["7",true]]
 };
 function parseChordSymbolQuality(label){
   // 分数コード(Cm/Bb)の度数はルートから数えるので、"/"以降のベース音は見ない
@@ -3624,6 +3629,7 @@ function parseChordSymbolQuality(label){
   else if (rest === "m6") quality = "m6";
   else if (rest === "m7") quality = "m7";
   else if (rest === "m") quality = "m";
+  else if (rest === "mMaj7") quality = "mMaj7";
   return { rootStr: m[1], quality };
 }
 // Finds the chord sounding under a note (same bar, latest chord event at or
