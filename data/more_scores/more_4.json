@@ -4,31 +4,32 @@
  "key": "C",
  "bars": [
   [
+   "Cm"
+  ],
+  [
+   "CmMaj7"
+  ],
+  [
    "Cm7"
   ],
   [
-   "G7"
+   "Cm6"
   ],
   [
-   "Cm7"
+   "Fm/Ab"
   ],
   [
+   "C7",
    "F7"
   ],
   [
    "Fm7"
   ],
   [
-   "C7"
-  ],
-  [
-   "Cm7"
-  ],
-  [
-   "G7"
+   "Bb7"
   ]
  ],
- "chordsDisplay": "Cm7 | G7 | Cm7 | F7 | Fm7 | C7 | Cm7 | G7",
+ "chordsDisplay": "Cm | CmMaj7 | Cm7 | Cm6 | Fm/Ab | C7 F7 | Fm7 | Bb7",
  "notes": [
   {
    "barIndex": 0,
