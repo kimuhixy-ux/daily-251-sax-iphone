@@ -1,0 +1,106 @@
+{
+ "id": "muse_2026-12-20",
+ "title": "Muse 2026-12-20 クロマチックアプローチ",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7",
+   "G7"
+  ],
+  [
+   "Cmaj7"
+  ]
+ ],
+ "chordsDisplay": "Dm7 G7 | Cmaj7",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 6,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: {G7}で{A}から{Ab}を経て{G}へ半音で寄せることで、コードトーンへの着地が際立ち、ラインに推進力が出ます。{Dm7}の分散和音から滑らかにつながるため、ii–V–Iの流れを一息で歌えます。\n5分練習: まず{A}–{Ab}–{G}だけをゆっくり繰り返し、半音の寄せを耳で確認してください。慣れたら全体をメトロノームに合わせて、最後の{C}まで息を切らさず吹き通します。"
+}
