@@ -1,0 +1,148 @@
+{
+ "id": "muse_2026-12-21",
+ "title": "Muse 2026-12-21 循環コード",
+ "key": "C",
+ "bars": [
+  [
+   "Cmaj7",
+   "Am7"
+  ],
+  [
+   "Dm7",
+   "G7"
+  ],
+  []
+ ],
+ "chordsDisplay": "Cmaj7 Am7 | Dm7 G7 | ",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 2,
+   "beatInBar": 0.0,
+   "duration": 4.0,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: I–VI–ii–Vの循環コードで、最後の{G7}の{D}から冒頭の{E}へ順次進行で戻れるため、2小節を切らさず繰り返せます。各コードでコードトーンを中心にしながら、{Cmaj7}の{A}のようなテンション感のある音も自然に入ります。\n5分練習: まずゆっくりしたテンポで2小節を止まらずに4回繰り返し、{G7}から{Cmaj7}へ戻るつながりを意識してください。慣れたらテンポを少し上げ、裏拍に軽くアクセントを付けて循環の流れを保ちます。"
+}
