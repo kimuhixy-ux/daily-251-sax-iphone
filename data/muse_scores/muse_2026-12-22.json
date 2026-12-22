@@ -1,0 +1,107 @@
+{
+ "id": "muse_2026-12-22",
+ "title": "Muse 2026-12-22 導音への半音",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7b5",
+   "G7"
+  ],
+  [
+   "Cm"
+  ]
+ ],
+ "chordsDisplay": "Dm7b5 G7 | Cm",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: iiøの♭5である{Cb}から{Bb}を経て、Vの第3音で導音の{B}へ半音で上がり、{C}へ自然に解決する流れがマイナーの緊張と解決をはっきり聞かせます。\n5分練習: ゆっくりしたテンポで2小節を繰り返し、{Bb}から{B}、{C}への半音の動きを少し強調して吹いてください。慣れたらアクセントを外し、全体をなめらかにつなげます。"
+}
