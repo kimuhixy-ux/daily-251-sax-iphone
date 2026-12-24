@@ -1,0 +1,149 @@
+{
+ "id": "muse_2026-12-24",
+ "title": "Muse 2026-12-24 マイナーの循環",
+ "key": "C",
+ "bars": [
+  [
+   "Cm",
+   "Abmaj7"
+  ],
+  [
+   "Dm7b5",
+   "G7"
+  ],
+  []
+ ],
+ "chordsDisplay": "Cm Abmaj7 | Dm7b5 G7 | ",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 2,
+   "beatInBar": 0.0,
+   "duration": 4.0,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: {G7}の{B}が{C}マイナーの導音で、最後から冒頭の{C}へ半音で戻るため、循環が途切れず聞こえます。{Abmaj7}の{G}と{Ab}の往復が、VIの明るさを短く示します。\n5分練習: 2小節をゆっくり繰り返し、最後の{B}から冒頭の{C}へのつながりを歌いながら吹いてください。慣れたらテンポを少しずつ上げ、循環を4回続けてください。"
+}
