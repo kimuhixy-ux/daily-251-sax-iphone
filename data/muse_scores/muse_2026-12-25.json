@@ -1,0 +1,90 @@
+{
+ "id": "muse_2026-12-25",
+ "title": "Muse 2026-12-25 リズムモチーフ",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7",
+   "G7"
+  ],
+  [
+   "Cmaj7"
+  ]
+ ],
+ "chordsDisplay": "Dm7 G7 | Cmaj7",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 1.0,
+   "letter": "A",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 1.0,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: 「4分–8分–8分」と「8分–8分–4分」のリズムが対になって聞こえ、順次下行する旋律の中で{G7}の13thである{E}が自然に際立ちます。最後は{Cmaj7}の7thである{B}から主音{C}を経て3rdの{E}へ着地するため、解決感がはっきりします。\n5分練習: まずリズムだけを手拍子で確認し、次にメトロノームに合わせてゆっくり吹いてください。慣れたら冒頭に戻り、最後の{E}から最初の{A}へ跳ぶ感覚も含めて繰り返してください。"
+}
