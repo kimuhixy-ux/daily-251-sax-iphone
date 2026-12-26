@@ -1,0 +1,107 @@
+{
+ "id": "muse_2026-12-26",
+ "title": "Muse 2026-12-26 上昇するマイナー",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7b5",
+   "G7"
+  ],
+  [
+   "Cm"
+  ]
+ ],
+ "chordsDisplay": "Dm7b5 G7 | Cm",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "E",
+   "octave": 5,
+   "accidental": -1
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: {Bb}から{B}への半音の動きが{G7}の3rdを際立たせ、最後の{B}から{C}へ自然に解決します。{C}マイナーの主音から短3度へ上る終わりで、トニックの響きがはっきり残ります。\n5分練習: まず{Bb}–{B}–{C}の3音だけをゆっくり繰り返し、半音の指の動きを確かめます。次に全体を8分音符の流れで吹き、最後の{C}–{D}–{Eb}を歌うように伸ばします。"
+}
