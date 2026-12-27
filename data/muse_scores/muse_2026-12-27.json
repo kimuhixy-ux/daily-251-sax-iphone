@@ -1,0 +1,106 @@
+{
+ "id": "muse_2026-12-27",
+ "title": "Muse 2026-12-27 9thの彩り",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7",
+   "G7"
+  ],
+  [
+   "Cmaj7"
+  ]
+ ],
+ "chordsDisplay": "Dm7 G7 | Cmaj7",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "G",
+   "octave": 3,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: {Dm7}の9thである{E}と{Cmaj7}の9thである{D}を経由することで、コードトーンだけのラインに浮遊感が生まれます。{G7}では13thの{E}から9thの{D}へ滑らかにつながり、解決感を保ちながら色彩を加えられます。\n5分練習: まず各コードのルートを長く吹いて進行を確認し、次にフレーズをゆっくり8分音符の均等な流れで繰り返してください。慣れたら{E}と{D}を少し長めに感じながら、最後の{G}まで一息でつなげます。"
+}
