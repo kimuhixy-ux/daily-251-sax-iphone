@@ -1,0 +1,107 @@
+{
+ "id": "muse_2026-12-28",
+ "title": "Muse 2026-12-28 フラット13の解決",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7b5",
+   "G7"
+  ],
+  [
+   "Cm"
+  ]
+ ],
+ "chordsDisplay": "Dm7b5 G7 | Cm",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: {G7}の{Eb}（♭13）が{Cm}の{D}（9th）へ半音で下がり、{C}へ解決するため、マイナーの緊張が滑らかにつながります。冒頭の{F}–{Ab}–{C}は{Dm7b5}のコードトーンです。\n5分練習: まず各コードのルートを2拍ずつ吹き、次にフレーズをゆっくり繰り返してください。{Eb}から{D}への半音を意識し、最後の{C}を長く伸ばして響きを確認します。"
+}
