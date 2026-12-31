@@ -1,0 +1,106 @@
+{
+ "id": "muse_2026-12-31",
+ "title": "Muse 2026-12-31 9thで締める",
+ "key": "C",
+ "bars": [
+  [
+   "Dm7",
+   "G7"
+  ],
+  [
+   "Cmaj7"
+  ]
+ ],
+ "chordsDisplay": "Dm7 G7 | Cmaj7",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 1.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 2.0,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: {Dm7}の9th（{E}）と{G7}の9th（{A}）を旋律の要所に置き、最後も{Cmaj7}の9th（{D}）で終えることで、コードトーンだけより浮遊感のある明るさが出ます。上行する前半に対して後半が下行するため、2小節の輪郭もはっきりします。\n5分練習: まず各コードのルートを全音符で吹き、次にフレーズをゆっくり繰り返してください。慣れたら最後の{D}を{E}や{C}に替えて、9thで終える響きとコードトーンで終える響きを比べます。"
+}
