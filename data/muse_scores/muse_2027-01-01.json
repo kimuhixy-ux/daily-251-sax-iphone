@@ -1,0 +1,149 @@
+{
+ "id": "muse_2027-01-01",
+ "title": "Muse 2027-01-01 マイナーのiv",
+ "key": "C",
+ "bars": [
+  [
+   "Cm",
+   "Fm"
+  ],
+  [
+   "G7",
+   "Cm"
+  ],
+  []
+ ],
+ "chordsDisplay": "Cm Fm | G7 Cm | ",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "B",
+   "octave": 3,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 4,
+   "accidental": -1
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 4,
+   "accidental": 0
+  },
+  {
+   "barIndex": 2,
+   "beatInBar": 0.0,
+   "duration": 4.0,
+   "letter": "C",
+   "octave": 4,
+   "accidental": 0
+  }
+ ],
+ "mode": "Minor",
+ "tip": "なぜ効くか: ivの{Fm}で{Ab}がマイナーの暗さを出し、{G7}の{B}が主音{C}へ強く引き寄せます。順次進行中心なので、コードの変化を耳で追いながら吹けます。\n5分練習: まず各コードの最初の音だけを2拍ずつ吹き、進行を覚えてください。次に8分音符で通し、最後の{C}から冒頭の{G}へ戻って繰り返してください。"
+}
