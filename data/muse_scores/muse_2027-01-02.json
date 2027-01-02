@@ -1,0 +1,148 @@
+{
+ "id": "muse_2027-01-02",
+ "title": "Muse 2027-01-02 循環コードの13th",
+ "key": "C",
+ "bars": [
+  [
+   "Cmaj7",
+   "Am7"
+  ],
+  [
+   "Dm7",
+   "G7"
+  ],
+  []
+ ],
+ "chordsDisplay": "Cmaj7 Am7 | Dm7 G7 | ",
+ "notes": [
+  {
+   "barIndex": 0,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 0,
+   "beatInBar": 3.5,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.0,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 0.5,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.0,
+   "duration": 0.5,
+   "letter": "A",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 1.5,
+   "duration": 0.5,
+   "letter": "G",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.0,
+   "duration": 0.5,
+   "letter": "F",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 2.5,
+   "duration": 0.5,
+   "letter": "E",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 1,
+   "beatInBar": 3.0,
+   "duration": 0.5,
+   "letter": "D",
+   "octave": 5,
+   "accidental": 0
+  },
+  {
+   "barIndex": 2,
+   "beatInBar": 0.0,
+   "duration": 4.0,
+   "letter": "B",
+   "octave": 4,
+   "accidental": 0
+  }
+ ],
+ "tip": "なぜ効くか: {G7}で{F}（♭7）から{E}（13th）へ下がることでドミナントの緊張が柔らかくほどけ、最後の{B}から冒頭の{E}へ戻りやすくなります。\n5分練習: まず各コード2拍でゆっくり2小節を繰り返し、最後の{B}から冒頭の{E}へ切れ目なくつなげる感覚を確認してから、少しずつテンポを上げてください。"
+}
